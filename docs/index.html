@@ -20,6 +20,7 @@
       </a>
       <nav class="nav-links">
         <a href="#overview">Overview</a>
+        <a href="#examples">Examples</a>
         <a href="#quickref">Quick Reference</a>
         <a href="#references">References</a>
         <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
@@ -36,7 +37,7 @@
       <div class="wrap">
         <div class="hero-logo-wrap"><img class="hero-logo" src="logo.svg" alt="modeltex-vsm logo"></div>
         <div class="badges">
-          <span class="badge wip">In development · v0.1.0-dev</span>
+          <span class="badge stable">v0.1.0 · Released</span>
           <span class="badge">Lean VSM · Push &amp; Pull · Kanban · Timeline Ladder</span>
           <span class="badge">OMG DD 1.1</span>
           <span class="badge">LPPL 1.3c</span>
@@ -44,8 +45,9 @@
         <h1>Value Stream Mapping (VSM) in LaTeX &amp; TikZ</h1>
         <p class="lead">Author current-state and future-state <strong>Lean Value Stream Maps</strong> following Mike Rother and John Shook's <em>Learning to See</em> — with sawtooth suppliers/customers, Process &amp; Data Boxes, Inventory/Supermarkets/FIFO, Push/Pull/Kanban/Heijunka, Kaizen Bursts, and bottom Lead-Time Ladders over <code>modeltex-base</code> (OMG DD 1.1).</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-vsm">GitHub</a>
-          <a class="btn btn-secondary" href="#overview">Manual (coming soon)</a>
+          <a class="btn btn-primary" href="manual.pdf">Reference Manual (PDF)</a>
+          <a class="btn btn-secondary" href="https://github.com/xexeo/ModelTeX-vsm">GitHub</a>
+          <a class="btn btn-secondary" href="#examples">Examples</a>
           <a class="btn btn-secondary" href="#quickref">Quick Reference</a>
           <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
         </div>
@@ -54,47 +56,105 @@
 
     <section class="alt" id="overview">
       <div class="wrap">
-        <h2 class="sec-title">Planned Architecture (In Development)</h2>
-        <p class="sec-sub">This package is currently being implemented from a single literate <code>modeltex-vsm.dtx</code> source with dual-engine verification (pdfLaTeX and LuaLaTeX) and strict <code>[monochrome]</code> print output.</p>
+        <h2 class="sec-title">Architecture &amp; Capabilities</h2>
+        <p class="sec-sub">Built from a single literate <code>modeltex-vsm.dtx</code> source over <code>modeltex-base</code> (OMG DD 1.1), verified on both pdfLaTeX and LuaLaTeX, with scoped <code>\ModelTeXSetStyle</code> theming and strict <code>[monochrome]</code> print output.</p>
         <div class="cards-3">
           <article class="card">
             <span class="pill-tag">Material &amp; Processes</span>
             <h3>Factories, Processes &amp; Inventories</h3>
-            <p>Sawtooth Supplier/Customer icons, Process Boxes with attached Data Boxes and operator glyphs, Inventory Triangles, Supermarkets, FIFO Lanes, and Safety Stock.</p>
+            <p>Sawtooth Supplier/Customer icons, Process Boxes with attached Data Boxes and operator glyphs (plus <code>shared</code> frames), Inventory Triangles, Supermarkets, FIFO Lanes, and Safety/Buffer Stock.</p>
           </article>
           <article class="card">
             <span class="pill-tag">Information &amp; Pull</span>
             <h3>Kanban, Heijunka &amp; Flows</h3>
-            <p>Striped Push arrows, curved Pull withdrawals, Truck/Milk-Run deliveries, manual and zig-zag electronic info flows, Kanban cards, Go-See glasses, and Heijunka boxes.</p>
+            <p>Striped Push arrows, curved Pull withdrawals, Truck/Milk-Run deliveries, manual and zig-zag electronic info flows, Production/Withdrawal/Signal Kanbans, Kanban Posts, Go-See glasses, and Heijunka boxes.</p>
           </article>
           <article class="card">
             <span class="pill-tag">Metrics &amp; Kaizen</span>
             <h3>Timeline Ladder &amp; Monochrome</h3>
-            <p>Aligned stepped Lead-Time vs. Value-Added Time ladder with summary totals, Kaizen starburst callouts, and strict <code>[monochrome]</code> print output.</p>
+            <p>Aligned stepped Lead-Time vs. Value-Added Time ladder with automatic vertical placement and summary box, Kaizen starburst callouts, and pure black-and-white <code>[monochrome]</code> output.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <section id="quickref">
+    <section id="examples">
       <div class="wrap">
-        <h2 class="sec-title">Quick Reference (Draft API)</h2>
-        <p class="sec-sub">Target syntax under implementation on <code>modeltex-base</code> (OMG DD 1.1):</p>
-        <pre><code>\begin{vsmdiagram}[kind=vsm/current]
-  \VSMSupplier[at={(0,0)}]{sup}{Steel Co.}
-  \VSMControl[at={(5.5,3.2)}]{pc}{Production Control}
-  \VSMCustomer[at={(11,0)}]{cust}{Acme Auto}
-  \VSMProcess[operators=1,at={(4.4,0)}]{stamp}{Stamping}{CT=1 s,CO=1 h,Uptime=85\%}
-  \VSMElectronicInfo{cust}{pc}{Daily Order}
-  \VSMPush{sup}{stamp}
-\end{vsmdiagram}</code></pre>
+        <h2 class="sec-title">Gallery of Rendered Value Stream Maps</h2>
+        <p class="sec-sub">Compiled directly from the standalone LaTeX sources in <code>examples/</code> and rasterized at 180&nbsp;DPI.</p>
+        <div class="cards-2">
+          <article class="card wide">
+            <span class="pill-tag">Current-State Push</span>
+            <h3>Current-State Push VSM (<code>examples/ex-current.tex</code>)</h3>
+            <p>Supplier, Production Control, Customer, EDI lightning-bolt flows, manual schedules, two Process &amp; Data Boxes, Inventory Triangles, striped Push arrows, Truck deliveries, and bottom Timeline Ladder.</p>
+            <div class="fig"><img src="ex-current.png" alt="Current-State Push VSM diagram rendered with modeltex-vsm"></div>
+          </article>
+          <article class="card wide">
+            <span class="pill-tag">Future-State Pull</span>
+            <h3>Future-State Pull VSM (<code>examples/ex-future.tex</code>)</h3>
+            <p>Daily Milk Run, open-sided Supermarkets, curved Pull arrows, FIFO lane, Signal/Production/Withdrawal Kanbans, Kanban Post, Heijunka <code>OXOX</code> box, SMED Kaizen burst, and shortened Timeline Ladder.</p>
+            <div class="fig"><img src="ex-future.png" alt="Future-State Pull VSM diagram rendered with modeltex-vsm"></div>
+          </article>
+          <article class="card wide">
+            <span class="pill-tag">Monochrome Print</span>
+            <h3>Strict Black-and-White VSM (<code>examples/ex-monochrome.tex</code>)</h3>
+            <p>Pure <code>[monochrome]</code> output featuring Go-See eyeglasses, Shared Process double frame, Safety (<code>S</code>) and Buffer (<code>B</code>) Stock triangles, striped Push arrows, and Timeline Ladder.</p>
+            <div class="fig"><img src="ex-monochrome.png" alt="Monochrome black-and-white VSM diagram rendered with modeltex-vsm"></div>
+          </article>
+        </div>
       </div>
     </section>
 
-    <section class="alt" id="references">
+    <section class="alt" id="quickref">
+      <div class="wrap">
+        <h2 class="sec-title">Quick Reference</h2>
+        <p class="sec-sub">Core commands provided by <code>\usepackage{modeltex-vsm}</code> over <code>modeltex-base</code> (OMG DD 1.1):</p>
+        <pre><code>\begin{vsmdiagram}[kind=current]
+  \VSMSupplier[at={(0,3.0)}]{sup}{Midwest Steel}
+  \VSMControl[at={(6.6,3.2)}]{pc}{Production Control}
+  \VSMCustomer[at={(13.4,3.0)}]{cust}{State Motors}
+
+  \VSMInventory[at={(0.8,0)}]{inv1}{5 d}
+  \VSMProcess[operators=1,at={(4.0,0)}]{stamp}{Stamping}{C/T = 45 s \\ C/O = 15 min \\ Uptime = 85\%}
+  \VSMInventory[at={(7.2,0)}]{inv2}{7 d}
+  \VSMProcess[operators=2,at={(10.4,0)}]{weld}{Welding}{C/T = 60 s \\ C/O = 10 min \\ Uptime = 95\%}
+  \VSMInventory[at={(13.4,0)}]{inv3}{3.5 d}
+
+  \VSMElectronicInfo[label pos=n]{cust}{pc}{Daily Order}
+  \VSMElectronicInfo[label pos=n]{pc}{sup}{Weekly Forecast}
+  \VSMManualInfo[label pos=w,label at=0.55]{pc.south}{stamp.north}{Weekly Sched.}
+  \VSMManualInfo[label pos=e,label at=0.55]{pc.south}{weld.north}{Weekly Sched.}
+
+  \VSMTruck[freq={1x/wk}]{sup}{inv1}
+  \VSMPush{inv1}{stamp}
+  \VSMPush{stamp}{inv2}
+  \VSMPush{inv2}{weld}
+  \VSMPush{weld}{inv3}
+  \VSMFinishedGoods[freq={Daily}]{inv3}{cust}
+
+  \VSMTimeline[total={PLT=15.5 d, VA=105 s}]%
+    {inv1/high/5 d, stamp/low/45 s, inv2/high/7 d, weld/low/60 s, inv3/high/3.5 d}
+\end{vsmdiagram}</code></pre>
+        <pre><code>% Future-state pull &amp; Kanban controls
+\VSMSupermarket[open=right,at={(1.2,0)}]{sm1}{Coils}
+\VSMPull[bend=32]{sm1}{stamp}
+\VSMFifo[max=15]{stamp}{cell}
+\VSMKanban[production,at={(4.9,1.9)}]{kp}{Prod.}
+\VSMKanban[withdrawal,at={(8.0,1.9)}]{kw}{Withdr.}
+\VSMKanban[signal,at={(2.3,2.0)}]{ksig}{Signal}
+\VSMKanbanPost[at={(3.5,2.0)}]{kpost}{Post}
+\VSMHeijunka[at={(11.2,1.9)}]{heij}{Heijunka}
+\VSMGoSee[at={(2.2,2.5)}]{gs}{Go See}
+\VSMKaizen[at={(7.6,-1.75)}]{kz}{SMED\\C/O &lt; 5m}
+\VSMSafetyStock[safety,at={(0,0)}]{ss}{2 d}
+\VSMProcess[shared,operators=2,at={(3.6,0)}]{heat}{Heat Treat}{C/T = 90 s \\ Batch = 50}</code></pre>
+      </div>
+    </section>
+
+    <section id="references">
       <div class="wrap">
         <h2 class="sec-title">References, Standards &amp; Tools</h2>
-        <p class="sec-sub">Foundational Value Stream Mapping workbook, Lean Enterprise Institute resources, and OMG specification.</p>
+        <p class="sec-sub">Foundational Value Stream Mapping workbook, Lean Enterprise Institute resources, and OMG specification. Author: Geraldo Xexéo — Programa de Engenharia de Sistemas e Computação, COPPE, Universidade Federal do Rio de Janeiro.</p>
         <ul>
           <li>Rother, M., &amp; Shook, J. (1999). <em>Learning to See: Value-Stream Mapping to Create Value and Eliminate Muda</em>. Lean Enterprise Institute, Brookline, MA. ISBN 978-0-9667843-0-5 (no DOI assigned).</li>
           <li><a href="https://www.lean.org/lexicon-terms/value-stream-mapping/" target="_blank" rel="noopener">Lean Enterprise Institute — Value Stream Mapping Lexicon &amp; Reference</a></li>
