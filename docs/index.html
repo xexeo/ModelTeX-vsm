@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>modeltex-vsm — Value Stream Mapping (VSM / Learning to See) for LaTeX &amp; TikZ</title>
+  <meta name="description" content="Lean Value Stream Mapping (VSM, Rother &amp; Shook, Learning to See) in LaTeX/TikZ over modeltex-base (OMG DD 1.1): Process &amp; Data Boxes, Supermarkets, Kanban, Heijunka, Kaizen Bursts, and Lead-Time Ladder.">
+  <meta name="author" content="Geraldo Xexéo">
+  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-vsm/">
+  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-vsm/pt/">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="nav-brand" href="./">
+        <img src="favicon.svg" alt="modeltex-vsm icon">
+        <span>ModelTeX<span class="suffix">-vsm</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#overview">Overview</a>
+        <a href="#quickref">Quick Reference</a>
+        <a href="#references">References</a>
+        <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
+        <span class="lang-switch" aria-label="Language">
+          <a href="./" aria-current="page"><span class="flag flag-us"></span>EN</a>
+          <a href="pt/"><span class="flag flag-br"></span>PT-BR</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-logo-wrap"><img class="hero-logo" src="logo.svg" alt="modeltex-vsm logo"></div>
+        <div class="badges">
+          <span class="badge wip">In development · v0.1.0-dev</span>
+          <span class="badge">Lean VSM · Push &amp; Pull · Kanban · Timeline Ladder</span>
+          <span class="badge">OMG DD 1.1</span>
+          <span class="badge">LPPL 1.3c</span>
+        </div>
+        <h1>Value Stream Mapping (VSM) in LaTeX &amp; TikZ</h1>
+        <p class="lead">Author current-state and future-state <strong>Lean Value Stream Maps</strong> following Mike Rother and John Shook's <em>Learning to See</em> — with sawtooth suppliers/customers, Process &amp; Data Boxes, Inventory/Supermarkets/FIFO, Push/Pull/Kanban/Heijunka, Kaizen Bursts, and bottom Lead-Time Ladders over <code>modeltex-base</code> (OMG DD 1.1).</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-vsm">GitHub</a>
+          <a class="btn btn-secondary" href="#overview">Manual (coming soon)</a>
+          <a class="btn btn-secondary" href="#quickref">Quick Reference</a>
+          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/">ModelTeX</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="overview">
+      <div class="wrap">
+        <h2 class="sec-title">Planned Architecture (In Development)</h2>
+        <p class="sec-sub">This package is currently being implemented from a single literate <code>modeltex-vsm.dtx</code> source with dual-engine verification (pdfLaTeX and LuaLaTeX) and strict <code>[monochrome]</code> print output.</p>
+        <div class="cards-3">
+          <article class="card">
+            <span class="pill-tag">Material &amp; Processes</span>
+            <h3>Factories, Processes &amp; Inventories</h3>
+            <p>Sawtooth Supplier/Customer icons, Process Boxes with attached Data Boxes and operator glyphs, Inventory Triangles, Supermarkets, FIFO Lanes, and Safety Stock.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Information &amp; Pull</span>
+            <h3>Kanban, Heijunka &amp; Flows</h3>
+            <p>Striped Push arrows, curved Pull withdrawals, Truck/Milk-Run deliveries, manual and zig-zag electronic info flows, Kanban cards, Go-See glasses, and Heijunka boxes.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Metrics &amp; Kaizen</span>
+            <h3>Timeline Ladder &amp; Monochrome</h3>
+            <p>Aligned stepped Lead-Time vs. Value-Added Time ladder with summary totals, Kaizen starburst callouts, and strict <code>[monochrome]</code> print output.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickref">
+      <div class="wrap">
+        <h2 class="sec-title">Quick Reference (Draft API)</h2>
+        <p class="sec-sub">Target syntax under implementation on <code>modeltex-base</code> (OMG DD 1.1):</p>
+        <pre><code>\begin{vsmdiagram}[kind=vsm/current]
+  \VSMSupplier[at={(0,0)}]{sup}{Steel Co.}
+  \VSMControl[at={(5.5,3.2)}]{pc}{Production Control}
+  \VSMCustomer[at={(11,0)}]{cust}{Acme Auto}
+  \VSMProcess[operators=1,at={(4.4,0)}]{stamp}{Stamping}{CT=1 s,CO=1 h,Uptime=85\%}
+  \VSMElectronicInfo{cust}{pc}{Daily Order}
+  \VSMPush{sup}{stamp}
+\end{vsmdiagram}</code></pre>
+      </div>
+    </section>
+
+    <section class="alt" id="references">
+      <div class="wrap">
+        <h2 class="sec-title">References, Standards &amp; Tools</h2>
+        <p class="sec-sub">Foundational Value Stream Mapping workbook, Lean Enterprise Institute resources, and OMG specification.</p>
+        <ul>
+          <li>Rother, M., &amp; Shook, J. (1999). <em>Learning to See: Value-Stream Mapping to Create Value and Eliminate Muda</em>. Lean Enterprise Institute, Brookline, MA. ISBN 978-0-9667843-0-5 (no DOI assigned).</li>
+          <li><a href="https://www.lean.org/lexicon-terms/value-stream-mapping/" target="_blank" rel="noopener">Lean Enterprise Institute — Value Stream Mapping Lexicon &amp; Reference</a></li>
+          <li><a href="https://www.lean.org/store/book/learning-to-see/" target="_blank" rel="noopener">Lean Enterprise Institute — Learning to See Official Book Page</a></li>
+          <li><a href="https://www.omg.org/spec/DD/1.1/" target="_blank" rel="noopener">OMG Diagram Definition (DD) 1.1 Specification</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://xexeo.github.io/assets/header.js" defer></script>
+  <script src="https://xexeo.github.io/ModelTeX/assets/modeltex-chrome.js" defer></script>
+  <script src="https://xexeo.github.io/assets/footer.js" defer></script>
+</body>
+</html>

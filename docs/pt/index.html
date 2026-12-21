@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>modeltex-vsm — Mapeamento de Fluxo de Valor (VSM / Learning to See) em LaTeX e TikZ</title>
+  <meta name="description" content="Mapeamento de Fluxo de Valor Lean (VSM, Rother &amp; Shook, Learning to See) em LaTeX e TikZ sobre modeltex-base (OMG DD 1.1): Caixas de Processo e Dados, Supermercados, Kanban, Heijunka, Kaizen e Linha do Tempo.">
+  <meta name="author" content="Geraldo Xexéo">
+  <link rel="alternate" hreflang="en" href="https://xexeo.github.io/ModelTeX-vsm/">
+  <link rel="alternate" hreflang="pt-BR" href="https://xexeo.github.io/ModelTeX-vsm/pt/">
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="nav-brand" href="./">
+        <img src="../favicon.svg" alt="Ícone modeltex-vsm">
+        <span>ModelTeX<span class="suffix">-vsm</span></span>
+      </a>
+      <nav class="nav-links">
+        <a href="#overview">Visão Geral</a>
+        <a href="#quickref">Referência Rápida</a>
+        <a href="#references">Referências</a>
+        <a class="nav-hub" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a>
+        <span class="lang-switch" aria-label="Idioma">
+          <a href="../"><span class="flag flag-us"></span>EN</a>
+          <a href="./" aria-current="page"><span class="flag flag-br"></span>PT-BR</a>
+        </span>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap">
+        <div class="hero-logo-wrap"><img class="hero-logo" src="../logo.svg" alt="Logo modeltex-vsm"></div>
+        <div class="badges">
+          <span class="badge wip">Em desenvolvimento · v0.1.0-dev</span>
+          <span class="badge">Lean VSM · Push e Pull · Kanban · Linha do Tempo</span>
+          <span class="badge">OMG DD 1.1</span>
+          <span class="badge">LPPL 1.3c</span>
+        </div>
+        <h1>Mapeamento de Fluxo de Valor (VSM) em LaTeX e TikZ</h1>
+        <p class="lead">Construa <strong>Mapas de Fluxo de Valor Lean</strong> (estado atual e futuro) seguindo <em>Learning to See</em> de Mike Rother e John Shook — com fornecedores/clientes, Caixas de Processo e Dados, Estoques/Supermercados/FIFO, Push/Pull/Kanban/Heijunka, Estrelas Kaizen e Escada de Lead Time sobre <code>modeltex-base</code> (OMG DD 1.1).</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/xexeo/ModelTeX-vsm">GitHub</a>
+          <a class="btn btn-secondary" href="#overview">Manual (em breve)</a>
+          <a class="btn btn-secondary" href="#quickref">Referência rápida</a>
+          <a class="btn btn-secondary" href="https://xexeo.github.io/ModelTeX/pt/">ModelTeX</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="alt" id="overview">
+      <div class="wrap">
+        <h2 class="sec-title">Arquitetura Planejada (Em Desenvolvimento)</h2>
+        <p class="sec-sub">Este pacote está em implementação a partir de fonte literária única (<code>modeltex-vsm.dtx</code>), com verificação em pdfLaTeX e LuaLaTeX e modo estritamente preto e branco <code>[monochrome]</code>.</p>
+        <div class="cards-3">
+          <article class="card">
+            <span class="pill-tag">Material e Processos</span>
+            <h3>Fábricas, Processos e Estoques</h3>
+            <p>Ícones dente-de-serra de Fornecedor/Cliente, Caixas de Processo com Caixa de Dados e operador, Triângulos de Estoque, Supermercados, Faixas FIFO e Estoque de Segurança.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Informação e Puxada</span>
+            <h3>Kanban, Heijunka e Fluxos</h3>
+            <p>Setas Push listradas, retiradas Pull curvadas, entregas de Caminhão/Milk-Run, fluxos manuais e eletrônicos em zigue-zague, cartões Kanban, óculos Go-See e caixas Heijunka.</p>
+          </article>
+          <article class="card">
+            <span class="pill-tag">Métricas e Kaizen</span>
+            <h3>Escada de Tempo e P&amp;B</h3>
+            <p>Escada inferior alinhada de Lead Time vs. Tempo que Agrega Valor com totais, explosões Kaizen e saída estritamente P&amp;B <code>[monochrome]</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickref">
+      <div class="wrap">
+        <h2 class="sec-title">Referência Rápida (API Preliminar)</h2>
+        <p class="sec-sub">Sintaxe em desenvolvimento sobre <code>modeltex-base</code> (OMG DD 1.1):</p>
+        <pre><code>\begin{vsmdiagram}[kind=vsm/current]
+  \VSMSupplier[at={(0,0)}]{sup}{Aço S.A.}
+  \VSMControl[at={(5.5,3.2)}]{pc}{Controle de Produção}
+  \VSMCustomer[at={(11,0)}]{cust}{Cliente}
+  \VSMProcess[operators=1,at={(4.4,0)}]{stamp}{Estamparia}{CT=1 s,CO=1 h,Uptime=85\%}
+  \VSMElectronicInfo{cust}{pc}{Pedido Diário}
+  \VSMPush{sup}{stamp}
+\end{vsmdiagram}</code></pre>
+      </div>
+    </section>
+
+    <section class="alt" id="references">
+      <div class="wrap">
+        <h2 class="sec-title">Referências, Padrões e Ferramentas</h2>
+        <p class="sec-sub">Obra fundamental de Mapeamento de Fluxo de Valor, recursos do Lean Enterprise Institute e especificação OMG.</p>
+        <ul>
+          <li>Rother, M., &amp; Shook, J. (1999). <em>Learning to See: Value-Stream Mapping to Create Value and Eliminate Muda</em>. Lean Enterprise Institute, Brookline, MA. ISBN 978-0-9667843-0-5 (sem DOI atribuído).</li>
+          <li><a href="https://www.lean.org/lexicon-terms/value-stream-mapping/" target="_blank" rel="noopener">Lean Enterprise Institute — Léxico e Referência de Value Stream Mapping</a></li>
+          <li><a href="https://www.lean.org/store/book/learning-to-see/" target="_blank" rel="noopener">Lean Enterprise Institute — Página Oficial de Learning to See</a></li>
+          <li><a href="https://www.omg.org/spec/DD/1.1/" target="_blank" rel="noopener">Especificação OMG Diagram Definition (DD) 1.1</a></li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <script src="https://xexeo.github.io/assets/header.js" defer></script>
+  <script src="https://xexeo.github.io/ModelTeX/assets/modeltex-chrome.js" defer></script>
+  <script src="https://xexeo.github.io/assets/footer.js" defer></script>
+</body>
+</html>
